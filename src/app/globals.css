@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent: #00ffc2;
+  --secondary-heading: #606060;
+  --body-text: #a4a4a4;
+  --muted-text: #6a6a6a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-secondary-heading: var(--secondary-heading);
+  --color-body-text: var(--body-text);
+  --color-muted-text: var(--muted-text);
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: #000000;
+  color: #ffffff;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Focus indicators */
+:where(a:any-link, button, input, [tabindex]):focus-visible {
+  outline: 2px solid #00ffc2;
+  outline-offset: 3px;
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Editorial blur-to-focus treatment for service cards */
+.service-media-img {
+  transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: filter, transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-media-img {
+    filter: blur(14px);
+    transform: scale(1.16);
+  }
+
+  .service-card:hover .service-media-img,
+  .service-card:focus-within .service-media-img {
+    filter: blur(0px);
+    transform: scale(1.03);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .service-media-img {
+    filter: blur(2px);
+    transform: scale(1.08);
+  }
+
+  .service-card[data-active="true"] .service-media-img {
+    filter: blur(0px);
+    transform: scale(1.02);
+  }
+}
+
+/* Program card ambient glow */
+@keyframes programGlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+  }
+}
+
+.program-ambient-glow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: programGlow 9s ease-in-out infinite;
+  }
+}
+
+/* Banner ambient motion */
+@keyframes floatCrystal {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes slashPulse {
+  0%, 100% {
+    opacity: 0.88;
+    filter: drop-shadow(0 0 18px rgba(0, 255, 194, 0.55));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 32px rgba(0, 255, 194, 0.8));
+  }
+}
+
+.banner-crystal-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: floatCrystal 7s ease-in-out infinite;
+  }
+}
+
+.banner-slash-glow {
+  filter: drop-shadow(0 0 22px rgba(0, 255, 194, 0.65));
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slashPulse 5.5s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-media-img {
+    transition: filter 0.25s ease;
+    transform: none !important;
+  }
+}
+
+/* Subtle film grain SVG pattern for dark emerald program cards */
+.emerald-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* Newsletter validation states */
+.newsletter-input:is(:user-invalid, .user-invalid-fallback) {
+  border-bottom-color: #ff6b6b;
+}
+
+.newsletter-input:is(:user-invalid, .user-invalid-fallback) ~ .newsletter-error {
+  display: block;
 }
