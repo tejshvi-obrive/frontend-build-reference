@@ -23,7 +23,7 @@ export function ServiceCard({ service, priority = false }: ServiceCardProps) {
     >
       <div className="relative aspect-[1.23/1] w-full overflow-hidden rounded-[2px] bg-[#0a0a0a]">
         <Image
-          src={service.image}
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${service.image}`}
           alt={service.alt}
           fill
           sizes="(max-width: 768px) 92vw, (max-width: 1440px) 44vw, 638px"

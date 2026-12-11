@@ -56,7 +56,7 @@ export function MethodBanner() {
         className="pointer-events-none absolute -inset-y-[10%] inset-x-0"
       >
         <Image
-          src="/images/banner-landscape.jpg"
+          src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/banner-landscape.jpg`}
           alt="Paisaje oscuro de montañas con aurora verde esmeralda y monolito flotante"
           fill
           sizes="100vw"

@@ -17,7 +17,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       >
         <div className="relative aspect-[1.2/1] w-full overflow-hidden rounded-[2px] bg-[#0c0c0c]">
           <Image
-            src={project.image}
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${project.image}`}
             alt={project.alt}
             fill
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 304px"
